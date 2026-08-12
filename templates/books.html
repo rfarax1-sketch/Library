@@ -1,0 +1,107 @@
+{% extends "app_layout.html" %}
+
+{% block title %}Books | LibraFlow{% endblock %}
+
+{% block page %}
+<header class="fade-up flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+  <div>
+    <h1 class="text-2xl font-bold text-navy-900 tracking-tight">Books</h1>
+    <p class="mt-1 text-sm text-slate-500">Browse, search and manage the library catalogue.</p>
+  </div>
+  <a href="{{ url_for('add_book') }}"
+     class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-navy-700 text-white text-sm font-semibold shadow-lg shadow-blue-600/25 hover:shadow-xl hover:shadow-blue-600/35 hover:-translate-y-0.5 active:translate-y-0 transition-all shrink-0">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+    Add Book
+  </a>
+</header>
+
+<!-- Search -->
+<div class="fade-up delay-75 mb-6">
+  <form method="GET" action="{{ url_for('books_page') }}" class="flex gap-3 max-w-xl">
+    <div class="relative flex-1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" name="q" value="{{ query }}" placeholder="Search by title, author, category or ID..."
+             class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all shadow-sm">
+    </div>
+    <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy-900 text-white text-sm font-semibold hover:bg-navy-800 transition-colors shadow-sm">Search</button>
+    {% if query %}
+      <a href="{{ url_for('books_page') }}" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-sm font-semibold hover:bg-slate-200 transition-colors">Clear</a>
+    {% endif %}
+  </form>
+</div>
+
+<!-- Books table -->
+<section class="fade-up delay-150 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+  {% if books %}
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="text-left text-xs font-semibold uppercase tracking-wider text-slate-500 border-b border-slate-100 bg-slate-50/60">
+            <th class="px-5 py-4">Book ID</th>
+            <th class="px-5 py-4">Title</th>
+            <th class="px-5 py-4">Author</th>
+            <th class="px-5 py-4">Category</th>
+            <th class="px-5 py-4 text-center">Quantity</th>
+            <th class="px-5 py-4 text-center">Available</th>
+            <th class="px-5 py-4 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for b in books %}
+          <tr class="table-row">
+            <td class="px-5 py-4 font-mono text-xs font-semibold text-blue-600 whitespace-nowrap">#{{ '%03d'|format(b.id) }}</td>
+            <td class="px-5 py-4 font-medium text-slate-800 max-w-xs">{{ b.title }}</td>
+            <td class="px-5 py-4 text-slate-600">{{ b.author }}</td>
+            <td class="px-5 py-4">
+              <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700">{{ b.category }}</span>
+            </td>
+            <td class="px-5 py-4 text-center font-semibold text-slate-700">{{ b.quantity }}</td>
+            <td class="px-5 py-4 text-center">
+              {% if b.available > 0 %}
+                <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">{{ b.available }} available</span>
+              {% else %}
+                <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-red-50 text-red-600">Out of stock</span>
+              {% endif %}
+            </td>
+            <td class="px-5 py-4">
+              <div class="flex justify-end gap-1.5">
+                <a href="{{ url_for('edit_book', book_id=b.id) }}"
+                   class="p-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                   title="Edit book" aria-label="Edit book">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                </a>
+                <form method="POST" action="{{ url_for('delete_book', book_id=b.id) }}" data-confirm="Are you sure you want to delete '{{ b.title }}'?">
+                  <button type="submit"
+                          class="p-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-600 transition-colors"
+                          title="Delete book" aria-label="Delete book">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <!-- Empty state -->
+    <div class="px-5 py-16 flex flex-col items-center justify-center text-center">
+      <div class="w-20 h-20 rounded-2xl bg-blue-50 flex items-center justify-center mb-5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-blue-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </div>
+      <h2 class="text-lg font-semibold text-slate-700">
+        {% if query %}No books match "{{ query }}"{% else %}No books available{% endif %}
+      </h2>
+      <p class="mt-1 text-sm text-slate-400">
+        {% if query %}Try a different search term or clear the search.{% else %}Add your first book to start building the catalogue.{% endif %}
+      </p>
+      <a href="{{ url_for('add_book') }}"
+         class="mt-5 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-navy-700 text-white text-sm font-semibold shadow-lg shadow-blue-600/25 hover:shadow-xl hover:shadow-blue-600/35 hover:-translate-y-0.5 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        Add your first book
+      </a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

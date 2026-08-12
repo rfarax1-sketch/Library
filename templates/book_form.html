@@ -1,0 +1,82 @@
+{% extends "app_layout.html" %}
+
+{% block title %}{{ title }} | LibraFlow{% endblock %}
+
+{% block page %}
+<div class="max-w-2xl mx-auto">
+  <header class="fade-up mb-6">
+    <a href="{{ url_for('books_page') }}" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-navy-900 transition-colors">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      Back to Books
+    </a>
+    <h1 class="mt-3 text-2xl font-bold text-navy-900 tracking-tight">{{ title }}</h1>
+    <p class="mt-1 text-sm text-slate-500">
+      {% if book %}Update the details for book <span class="font-medium text-slate-700">#{{ '%03d'|format(book.id) }}</span>.{% else %}Fill in the details below to register a new book.{% endif %}
+    </p>
+  </header>
+
+  <div class="fade-up delay-75 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+
+    <form method="POST"
+          action="{{ url_for('edit_book', book_id=book.id) if book else url_for('add_book') }}"
+          class="space-y-5">
+
+      <div>
+        <label for="title" class="block text-sm font-semibold text-slate-700 mb-1.5">Book Title</label>
+        <div class="relative">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <input id="title" name="title" type="text" required
+                 value="{{ book.title if book else '' }}"
+                 placeholder="e.g. The Great Gatsby"
+                 class="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white transition-all">
+        </div>
+      </div>
+
+      <div>
+        <label for="author" class="block text-sm font-semibold text-slate-700 mb-1.5">Author</label>
+        <div class="relative">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <input id="author" name="author" type="text" required
+                 value="{{ book.author if book else '' }}"
+                 placeholder="e.g. F. Scott Fitzgerald"
+                 class="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white transition-all">
+        </div>
+      </div>
+
+      <div>
+        <label for="category" class="block text-sm font-semibold text-slate-700 mb-1.5">Category</label>
+        <div class="relative">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" x2="7.01" y1="7" y2="7"/></svg>
+          <input id="category" name="category" type="text" required
+                 value="{{ book.category if book else '' }}"
+                 placeholder="e.g. Fiction, Science, History..."
+                 class="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white transition-all">
+        </div>
+      </div>
+
+      <div>
+        <label for="quantity" class="block text-sm font-semibold text-slate-700 mb-1.5">Quantity</label>
+        <div class="relative">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <input id="quantity" name="quantity" type="number" min="1" required
+                 value="{{ book.quantity if book else '' }}"
+                 placeholder="e.g. 5"
+                 class="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white transition-all">
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 pt-2">
+        <button type="submit"
+                class="flex-1 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-navy-700 text-white font-semibold text-sm shadow-lg shadow-blue-600/25 hover:shadow-xl hover:shadow-blue-600/35 hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          {{ 'Save Changes' if book else 'Add Book' }}
+        </button>
+        <a href="{{ url_for('books_page') }}"
+           class="px-6 py-3 rounded-xl bg-slate-100 text-slate-600 font-semibold text-sm hover:bg-slate-200 transition-colors text-center">
+          Cancel
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

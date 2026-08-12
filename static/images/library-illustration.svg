@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E0E7FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <linearGradient id="bookA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="bookB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="bookC" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="bookD" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="500" rx="24" fill="url(#bg)"/>
+  <circle cx="520" cy="90" r="120" fill="#BFDBFE" opacity="0.6"/>
+  <circle cx="70" cy="430" r="90" fill="#BFDBFE" opacity="0.5"/>
+
+  <!-- floating books -->
+  <g transform="rotate(-8 120 120)">
+    <rect x="90" y="80" width="56" height="72" rx="8" fill="url(#bookA)"/>
+    <rect x="96" y="86" width="6" height="60" rx="3" fill="#93C5FD"/>
+    <rect x="112" y="92" width="22" height="4" rx="2" fill="#BFDBFE"/>
+    <rect x="112" y="102" width="22" height="4" rx="2" fill="#BFDBFE" opacity="0.7"/>
+    <rect x="112" y="112" width="16" height="4" rx="2" fill="#BFDBFE" opacity="0.5"/>
+  </g>
+
+  <g transform="rotate(6 470 130)">
+    <rect x="440" y="100" width="52" height="68" rx="8" fill="url(#bookB)"/>
+    <rect x="446" y="106" width="6" height="56" rx="3" fill="#7DD3FC"/>
+    <rect x="460" y="112" width="20" height="4" rx="2" fill="#E0F2FE"/>
+    <rect x="460" y="122" width="20" height="4" rx="2" fill="#E0F2FE" opacity="0.7"/>
+  </g>
+
+  <!-- main bookshelf -->
+  <rect x="70" y="280" width="460" height="20" rx="10" fill="#1E3A8A"/>
+  <rect x="70" y="230" width="460" height="18" rx="9" fill="#2563EB"/>
+  <rect x="70" y="332" width="460" height="20" rx="10" fill="#1E3A8A"/>
+  <rect x="86" y="400" width="24" height="200" rx="8" fill="#1E3A8A"/>
+  <rect x="490" y="400" width="24" height="200" rx="8" fill="#1E3A8A"/>
+  <rect x="70" y="330" width="460" height="14" rx="7" fill="#1D4ED8"/>
+
+  <!-- top shelf books -->
+  <rect x="96" y="176" width="42" height="54" rx="6" fill="#7C3AED"/>
+  <rect x="150" y="168" width="42" height="62" rx="6" fill="url(#bookC)"/>
+  <rect x="206" y="180" width="42" height="50" rx="6" fill="#0EA5E9"/>
+  <rect x="262" y="172" width="42" height="58" rx="6" fill="url(#bookA)"/>
+  <rect x="318" y="164" width="42" height="66" rx="6" fill="#10B981"/>
+  <rect x="374" y="176" width="42" height="54" rx="6" fill="#EF4444"/>
+  <rect x="430" y="170" width="42" height="60" rx="6" fill="url(#bookB)"/>
+
+  <!-- bottom shelf books -->
+  <rect x="112" y="252" width="46" height="56" rx="6" fill="#F59E0B"/>
+  <rect x="172" y="244" width="46" height="64" rx="6" fill="#3B82F6"/>
+  <rect x="232" y="256" width="46" height="52" rx="6" fill="#9333EA"/>
+  <rect x="292" y="248" width="46" height="60" rx="6" fill="#EF4444"/>
+  <rect x="352" y="240" width="46" height="68" rx="6" fill="#059669"/>
+  <rect x="412" y="250" width="46" height="58" rx="6" fill="#2563EB"/>
+
+  <!-- middle shelf books leaning -->
+  <g>
+    <rect x="100" y="286" width="36" height="30" rx="5" fill="#D97706" transform="rotate(14 118 302)"/>
+    <rect x="150" y="292" width="36" height="26" rx="5" fill="#7C3AED" transform="rotate(-10 168 304)"/>
+  </g>
+
+  <!-- open book -->
+  <g>
+    <rect x="240" y="344" width="56" height="40" rx="6" fill="#E2E8F0" transform="rotate(-4 268 366)"/>
+    <path d="M268 348 L268 386 L294 372 L294 336 Z" fill="#F1F5F9"/>
+    <path d="M268 348 L268 386 L240 372 L240 338 Z" fill="#FFFFFF"/>
+    <line x1="268" y1="350" x2="268" y2="386" stroke="#94A3B8" stroke-width="2"/>
+    <line x1="248" y1="346" x2="248" y2="366" stroke="#94A3B8" stroke-width="1.5" opacity="0.6"/>
+    <line x1="288" y1="341" x2="288" y2="367" stroke="#94A3B8" stroke-width="1.5" opacity="0.6"/>
+  </g>
+
+  <!-- plant -->
+  <rect x="486" y="262" width="56" height="14" rx="7" fill="#F87171"/>
+  <rect x="508" y="252" width="12" height="96" rx="6" fill="#92400E"/>
+  <circle cx="502" cy="234" r="14" fill="#34D399"/>
+  <circle cx="522" cy="224" r="16" fill="#059669"/>
+  <circle cx="540" cy="236" r="12" fill="#34D399"/>
+
+  <!-- lamp -->
+  <rect x="96" y="210" width="8" height="70" rx="4" fill="#475569"/>
+  <path d="M74 210 L126 210 L118 196 L82 196 Z" fill="#F59E0B"/>
+  <ellipse cx="100" cy="224" rx="26" ry="8" fill="#FDE68A" opacity="0.4"/>
+</svg>
